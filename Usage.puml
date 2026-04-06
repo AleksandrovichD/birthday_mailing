@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Task\nScheduler" as TS
+participant "Application" as APP
+participant "Outlook" as OUT
+actor User as US
+
+TS -> APP: Run with arguments
+note right: datafile
+APP --> APP++: Check datalist
+
+opt Find coming birthdays
+APP -> OUT--++: Create mail
+
+OUT -> US: Show mail to user
+OUT <- US: Make edits and send
+OUT--
+end
+
+@enduml
